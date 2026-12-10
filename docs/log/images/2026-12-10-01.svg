@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1340" viewBox="0 0 1400 1340"
+     font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13">
+  <title>Fibre-fed homodyne interferometer for linear-stage calibration: concept drawing</title>
+  <defs>
+    <style>
+      .box  { fill: #f4f6f8; stroke: #333; stroke-width: 1.2; }
+      .zone { fill: #fbfcfd; stroke: #999; stroke-width: 1; stroke-dasharray: 6 4; }
+      .beam { stroke: #d62728; stroke-width: 2.5; fill: none; }
+      .ref  { stroke: #d62728; stroke-width: 2; fill: none; stroke-dasharray: 6 3; }
+      .sig  { stroke: #1f5fa8; stroke-width: 1.6; fill: none; }
+      .dig  { stroke: #2c7a3f; stroke-width: 1.6; fill: none; stroke-dasharray: 6 3; }
+      .lead { stroke: #777; stroke-width: 0.8; fill: none; }
+      .cube { fill: #e4eef8; stroke: #1f5fa8; stroke-width: 1.2; }
+      .pd   { fill: #333; }
+      .h1   { font-size: 20px; font-weight: bold; }
+      .h2   { font-size: 15px; font-weight: bold; }
+      .zl   { font-size: 12px; font-weight: bold; fill: #666; }
+      .b    { font-weight: bold; }
+      .s    { font-size: 11px; fill: #333; }
+      .m    { text-anchor: middle; }
+      .e    { text-anchor: end; }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d62728"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2c7a3f"/>
+    </marker>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ddd"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <rect width="1400" height="1340" fill="#fff"/>
+  <text x="20" y="30" class="h1">Fibre-fed homodyne interferometer for linear-stage calibration: concept</text>
+
+  <!-- ===================== FIG. 1 ===================== -->
+  <text x="20" y="60" class="h2">Fig. 1  Whole system</text>
+
+  <!-- Bench zone -->
+  <rect x="20" y="70" width="1360" height="410" class="zone"/>
+  <text x="34" y="90" class="zl">STATIONARY BENCH: the laser heat stays away from the machine</text>
+
+  <rect x="40" y="110" width="170" height="80" class="box"/>
+  <text x="125" y="135" class="m b">1  Laser</text>
+  <text x="125" y="155" class="m s">used HP 5517, stabilized</text>
+  <text x="125" y="172" class="m s">λ0 = 632.99137 nm</text>
+
+  <rect x="250" y="110" width="170" height="80" class="box"/>
+  <text x="335" y="135" class="m b">2  Isolator</text>
+  <text x="335" y="155" class="m s">Faraday, 633 nm</text>
+  <text x="335" y="172" class="m s">blocks the return light</text>
+
+  <rect x="460" y="110" width="170" height="80" class="box"/>
+  <text x="545" y="135" class="m b">3  Polarizer</text>
+  <text x="545" y="155" class="m s">selects 1 Zeeman frequency</text>
+  <text x="545" y="172" class="m s">axis ∥ fibre slow axis</text>
+
+  <rect x="700" y="115" width="70" height="70" class="cube"/>
+  <line x1="700" y1="185" x2="770" y2="115" stroke="#1f5fa8" stroke-width="1.5"/>
+  <text x="735" y="108" class="m b">4  BS1</text>
+  <text x="692" y="212" class="e s">non-polarizing, 50:50</text>
+
+  <rect x="820" y="110" width="170" height="80" class="box"/>
+  <text x="905" y="135" class="m b">5  Launch collimator</text>
+  <text x="905" y="155" class="m s">FC/APC, kinematic mount</text>
+  <text x="905" y="172" class="m s">coupling 50–70 %</text>
+
+  <line x1="210" y1="150" x2="248" y2="150" class="beam" marker-end="url(#ar)"/>
+  <line x1="420" y1="150" x2="458" y2="150" class="beam" marker-end="url(#ar)"/>
+  <line x1="630" y1="150" x2="698" y2="150" class="beam" marker-end="url(#ar)"/>
+  <line x1="772" y1="150" x2="818" y2="150" class="beam" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <line x1="735" y1="187" x2="735" y2="238" class="beam" marker-end="url(#ar)"/>
+  <text x="745" y="225" class="s">return light</text>
+
+  <!-- PM fibre -->
+  <path d="M990,150 H1230 V560" stroke="#8a5a00" stroke-width="9" fill="none"/>
+  <path d="M990,150 H1230 V560" stroke="#f2a900" stroke-width="5" fill="none"/>
+  <text x="1242" y="250" class="b">6  PM fibre</text>
+  <text x="1242" y="268" class="s">PM630, 2–3 m</text>
+  <text x="1242" y="284" class="s">FC/APC at both ends</text>
+  <text x="1242" y="300" class="s">carries the forward</text>
+  <text x="1242" y="316" class="s">AND the return light</text>
+
+  <!-- Detection chain -->
+  <rect x="640" y="240" width="190" height="60" class="box"/>
+  <text x="735" y="265" class="m b">8  Detection block</text>
+  <text x="735" y="284" class="m s">see Fig. 3</text>
+
+  <line x1="670" y1="300" x2="670" y2="328" class="sig" marker-end="url(#ab)"/>
+  <line x1="710" y1="300" x2="710" y2="328" class="sig" marker-end="url(#ab)"/>
+  <line x1="760" y1="300" x2="760" y2="328" class="sig" marker-end="url(#ab)"/>
+  <line x1="800" y1="300" x2="800" y2="328" class="sig" marker-end="url(#ab)"/>
+  <text x="840" y="312" class="s">≈ 1 µA each</text>
+
+  <rect x="640" y="330" width="190" height="40" class="box"/>
+  <text x="735" y="347" class="m b">10  TIA × 4</text>
+  <text x="735" y="363" class="m s">transimpedance, ≈ 1 MΩ, DC</text>
+
+  <line x1="670" y1="370" x2="670" y2="398" class="sig" marker-end="url(#ab)"/>
+  <line x1="710" y1="370" x2="710" y2="398" class="sig" marker-end="url(#ab)"/>
+  <line x1="760" y1="370" x2="760" y2="398" class="sig" marker-end="url(#ab)"/>
+  <line x1="800" y1="370" x2="800" y2="398" class="sig" marker-end="url(#ab)"/>
+  <text x="840" y="390" class="s">≈ 1 V each</text>
+
+  <rect x="640" y="400" width="190" height="40" class="box"/>
+  <text x="735" y="417" class="m b">11  DAQ, 4 channels</text>
+  <text x="735" y="433" class="m s">existing; rate sets max. speed</text>
+
+  <rect x="1000" y="300" width="180" height="45" class="box"/>
+  <text x="1090" y="318" class="m b">13  Microcontroller</text>
+  <text x="1090" y="336" class="m s">time-stamps sensor data</text>
+
+  <rect x="1000" y="380" width="180" height="80" class="box"/>
+  <text x="1090" y="400" class="m b">14  PC</text>
+  <text x="1090" y="418" class="m s">fringe counting, Heydemann fit,</text>
+  <text x="1090" y="434" class="m s">air index (Edlén/Ciddor),</text>
+  <text x="1090" y="450" class="m s">position log</text>
+
+  <line x1="830" y1="420" x2="998" y2="420" class="dig" marker-end="url(#ag)"/>
+  <text x="915" y="412" class="m s">USB</text>
+  <line x1="1090" y1="345" x2="1090" y2="378" class="dig" marker-end="url(#ag)"/>
+  <text x="1098" y="366" class="s">USB</text>
+
+  <!-- Machine zone -->
+  <rect x="20" y="500" width="1360" height="290" class="zone"/>
+  <text x="34" y="520" class="zl">MACHINE UNDER TEST</text>
+
+  <rect x="1100" y="560" width="220" height="90" class="box"/>
+  <text x="1210" y="582" class="m b">7  Measurement head</text>
+  <text x="1210" y="600" class="m s">APC collimator + wire grid</text>
+  <text x="1210" y="615" class="m s">polarizer (see Fig. 2)</text>
+  <text x="1210" y="632" class="m s">fixed to the machine frame</text>
+
+  <rect x="150" y="640" width="180" height="40" fill="#cfcfcf" stroke="#333"/>
+  <text x="240" y="665" class="m s">carriage</text>
+  <rect x="170" y="560" width="140" height="80" class="box"/>
+  <polygon points="190,628 240,572 290,628" fill="#e4eef8" stroke="#1f5fa8"/>
+  <line x1="240" y1="572" x2="240" y2="610" stroke="#1f5fa8"/>
+  <line x1="190" y1="628" x2="240" y2="610" stroke="#1f5fa8"/>
+  <line x1="290" y1="628" x2="240" y2="610" stroke="#1f5fa8"/>
+  <text x="240" y="552" class="m b">9  Corner cube</text>
+  <text x="240" y="538" class="m s">≤ 10 arcsec, AR coated</text>
+
+  <line x1="1098" y1="585" x2="312" y2="585" class="beam" marker-end="url(#ar)"/>
+  <line x1="312" y1="620" x2="1098" y2="620" class="beam" marker-end="url(#ar)"/>
+  <text x="700" y="577" class="m s">measurement beam Ø ≈ 2 mm, parallel to the stage axis within 0.3 mrad</text>
+  <text x="700" y="640" class="m s">distance D = D0 … D0 + L   (keep the dead path D0 short)</text>
+
+  <rect x="60" y="680" width="940" height="14" fill="url(#hatch)" stroke="#666"/>
+  <text x="1010" y="692" class="s">stage guide</text>
+  <line x1="160" y1="712" x2="320" y2="712" stroke="#333" stroke-width="1.5" marker-start="url(#ak)" marker-end="url(#ak)"/>
+  <text x="240" y="728" class="m s">moves</text>
+
+  <!-- Sensors -->
+  <circle cx="480" cy="545" r="6" fill="#2c7a3f"/>
+  <text x="480" y="533" class="m s">12  air T + RH</text>
+  <circle cx="650" cy="545" r="6" fill="#2c7a3f"/>
+  <text x="650" y="533" class="m s">12  air pressure</text>
+  <circle cx="420" cy="680" r="6" fill="#2c7a3f"/>
+  <circle cx="600" cy="680" r="6" fill="#2c7a3f"/>
+  <circle cx="780" cy="680" r="6" fill="#2c7a3f"/>
+  <text x="600" y="712" class="m s">12  material temperature × 3, on the stage</text>
+  <path d="M486,545 H644 M656,545 H960 V322 H998" class="dig" marker-end="url(#ag)"/>
+  <path d="M420,674 V655 H960" class="dig"/>
+  <path d="M600,674 V655" class="dig"/>
+  <path d="M780,674 V655" class="dig"/>
+  <text x="968" y="470" class="s">I²C</text>
+
+  <text x="60" y="755" class="s">Abbe offset = distance from the beam axis to the point you calibrate. Keep it small: 10 mm × 20 µrad = 0.2 µm.</text>
+  <text x="60" y="772" class="s">Fibre re-coupling only works when the return beam is within ≈ 0.2 mrad, so the alignment also keeps the cosine error below 0.05 ppm.</text>
+
+  <!-- ===================== FIG. 2 ===================== -->
+  <text x="20" y="830" class="h2">Fig. 2  Measurement head (side view, one rigid block)</text>
+
+  <rect x="140" y="912" width="370" height="80" rx="6" fill="none" stroke="#aaa" stroke-dasharray="4 3"/>
+  <text x="146" y="1006" class="s" fill="#777">rigid low-expansion block</text>
+
+  <path d="M30,950 H150" stroke="#8a5a00" stroke-width="9" fill="none"/>
+  <path d="M30,950 H150" stroke="#f2a900" stroke-width="5" fill="none"/>
+  <text x="34" y="975" class="s">6  PM fibre</text>
+  <text x="34" y="990" class="s">slow axis vertical</text>
+  <polygon points="150,938 208,938 212,962 150,962" fill="#ccc" stroke="#333"/>
+
+  <polygon points="210,950 312,930 312,970" fill="#d62728" fill-opacity="0.18"/>
+  <ellipse cx="320" cy="950" rx="8" ry="32" fill="#cfe3f7" stroke="#1f5fa8"/>
+  <rect x="328" y="932" width="142" height="36" fill="#d62728" fill-opacity="0.12"/>
+  <line x1="330" y1="940" x2="466" y2="940" class="beam" marker-end="url(#ar)"/>
+  <line x1="466" y1="960" x2="332" y2="960" class="ref" marker-end="url(#ar)"/>
+
+  <rect x="470" y="900" width="8" height="100" fill="#e8e8e8" stroke="#333"/>
+  <g stroke="#333" stroke-width="1">
+    <line x1="466" y1="904" x2="470" y2="904"/><line x1="466" y1="912" x2="470" y2="912"/>
+    <line x1="466" y1="920" x2="470" y2="920"/><line x1="466" y1="928" x2="470" y2="928"/>
+    <line x1="466" y1="972" x2="470" y2="972"/><line x1="466" y1="980" x2="470" y2="980"/>
+    <line x1="466" y1="988" x2="470" y2="988"/><line x1="466" y1="996" x2="470" y2="996"/>
+  </g>
+
+  <line x1="480" y1="940" x2="640" y2="940" class="beam" marker-end="url(#ar)"/>
+  <line x1="640" y1="962" x2="482" y2="962" class="beam" marker-end="url(#ar)"/>
+  <text x="560" y="930" class="m s">p = measurement → to 9</text>
+  <text x="560" y="980" class="m s">p back, antiparallel</text>
+
+  <!-- annotations -->
+  <text x="40" y="904" class="s">FC/APC ferrule, 8° end face</text>
+  <line x1="180" y1="907" x2="185" y2="936" class="lead"/>
+  <text x="300" y="860" class="m s">aspheric lens f ≈ 11 mm</text>
+  <text x="300" y="874" class="m s">→ beam Ø ≈ 2 mm</text>
+  <line x1="315" y1="878" x2="320" y2="916" class="lead"/>
+  <text x="520" y="852" class="m s">7  wire grid polarizer (WGP): wires face the lens,</text>
+  <text x="520" y="867" class="m s">normal incidence ± 0.1 mrad,</text>
+  <text x="520" y="882" class="m s">wires turned 45° to the fibre slow axis</text>
+  <line x1="490" y1="886" x2="476" y2="898" class="lead"/>
+  <text x="400" y="1030" class="m s">s = reference: reflects at the wires straight back into the fibre core</text>
+  <text x="400" y="1045" class="m s">(dashed). Zero head dead path; one-time alignment, then a rigid mount.</text>
+  <line x1="400" y1="1018" x2="420" y2="962" class="lead"/>
+
+  <!-- polarization views -->
+  <text x="20" y="1066" class="b">Seen along the beam:</text>
+  <circle cx="130" cy="1130" r="40" fill="#fff" stroke="#333"/>
+  <line x1="130" y1="1098" x2="130" y2="1162" class="beam" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <text x="130" y="1085" class="m s">forward light at the head</text>
+  <text x="130" y="1188" class="m s">linear, along the slow axis</text>
+
+  <circle cx="330" cy="1130" r="40" fill="#fff" stroke="#333"/>
+  <g stroke="#555" stroke-width="1.5">
+    <line x1="303.1" y1="1156.9" x2="356.9" y2="1103.1"/>
+    <line x1="312.9" y1="1164.1" x2="364.1" y2="1112.9"/>
+    <line x1="295.9" y1="1147.1" x2="347.1" y2="1095.9"/>
+    <line x1="325.8" y1="1168.2" x2="368.2" y2="1125.8"/>
+    <line x1="291.8" y1="1134.2" x2="334.2" y2="1091.8"/>
+  </g>
+  <text x="330" y="1085" class="m s">WGP wires</text>
+  <text x="330" y="1188" class="m s">45° to the slow axis</text>
+
+  <circle cx="530" cy="1130" r="40" fill="#fff" stroke="#333"/>
+  <line x1="505" y1="1155" x2="555" y2="1105" class="ref" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <line x1="505" y1="1105" x2="555" y2="1155" class="beam" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <text x="530" y="1085" class="m s">return light</text>
+  <text x="576" y="1104" class="s">s (ref)</text>
+  <text x="576" y="1164" class="s">p (meas)</text>
+  <text x="530" y="1188" class="m s">s ⟂ p; both re-enter the fibre</text>
+  <text x="20" y="1220" class="s">Each return beam is at 45° to the fibre axes, so each one uses both axes.</text>
+  <text x="20" y="1236" class="s">The fibre's axis phase drift γ (≈ 5 rad/K/m) therefore matters only for the 45° analyzers in Fig. 3.</text>
+
+  <!-- ===================== FIG. 3 ===================== -->
+  <text x="710" y="830" class="h2">Fig. 3  Detection block (x = fibre slow axis, y = fast axis)</text>
+
+  <text x="760" y="858" class="s">return light from 4 BS1</text>
+  <line x1="790" y1="864" x2="790" y2="888" class="beam" marker-end="url(#ar)"/>
+
+  <rect x="765" y="890" width="50" height="50" class="cube"/>
+  <line x1="765" y1="890" x2="815" y2="940" stroke="#1f5fa8" stroke-width="1.5"/>
+  <text x="757" y="912" class="e s">NPBS 2</text>
+  <text x="757" y="926" class="e s">50:50</text>
+
+  <line x1="815" y1="915" x2="958" y2="915" class="beam" marker-end="url(#ar)"/>
+  <rect x="960" y="890" width="50" height="50" class="cube" fill="#d9ecd9"/>
+  <line x1="960" y1="890" x2="1010" y2="940" stroke="#1f5fa8" stroke-width="1.5"/>
+  <text x="985" y="882" class="m s">PBS, axes ∥ fibre axes</text>
+
+  <line x1="1010" y1="915" x2="1128" y2="915" class="beam" marker-end="url(#ar)"/>
+  <text x="1070" y="907" class="m s">x (0°)</text>
+  <rect x="1130" y="900" width="14" height="30" class="pd"/>
+  <text x="1152" y="912" class="b">PD1</text>
+  <text x="1152" y="928">+ cos Δ</text>
+
+  <line x1="985" y1="940" x2="985" y2="988" class="beam" marker-end="url(#ar)"/>
+  <text x="993" y="968" class="s">y (90°)</text>
+  <rect x="970" y="990" width="30" height="14" class="pd"/>
+  <text x="1010" y="1002" class="b">PD2</text>
+  <text x="1050" y="1002">− cos Δ</text>
+
+  <line x1="790" y1="940" x2="790" y2="1028" class="beam" marker-end="url(#ar)"/>
+  <rect x="765" y="1030" width="50" height="50" class="cube"/>
+  <line x1="765" y1="1030" x2="815" y2="1080" stroke="#1f5fa8" stroke-width="1.5"/>
+  <text x="757" y="1052" class="e s">NPBS 3</text>
+  <text x="757" y="1066" class="e s">50:50</text>
+
+  <line x1="815" y1="1055" x2="958" y2="1055" class="beam" marker-end="url(#ar)"/>
+  <rect x="960" y="1035" width="8" height="40" fill="#bbb" stroke="#333"/>
+  <text x="964" y="1027" class="m s">polarizer 45°</text>
+  <line x1="968" y1="1055" x2="1128" y2="1055" class="beam" marker-end="url(#ar)"/>
+  <rect x="1130" y="1040" width="14" height="30" class="pd"/>
+  <text x="1152" y="1052" class="b">PD3</text>
+  <text x="1152" y="1068">sin γ · sin Δ</text>
+
+  <line x1="790" y1="1080" x2="790" y2="1188" class="beam" marker-end="url(#ar)"/>
+  <rect x="765" y="1110" width="50" height="8" fill="#cfe3f7" stroke="#333"/>
+  <text x="825" y="1119" class="s">QWP, fast axis ∥ x</text>
+  <rect x="765" y="1150" width="50" height="8" fill="#bbb" stroke="#333"/>
+  <text x="825" y="1159" class="s">polarizer 45°</text>
+  <rect x="775" y="1190" width="30" height="14" class="pd"/>
+  <text x="815" y="1202" class="b">PD4</text>
+  <text x="855" y="1202">cos γ · sin Δ</text>
+
+  <rect x="990" y="1100" width="385" height="150" fill="#f9f9f4" stroke="#bbb"/>
+  <text x="1000" y="1122">cos Δ = (PD1 − PD2) / (PD1 + PD2)</text>
+  <text x="1000" y="1142">|sin Δ| = √(PD3ac² + PD4ac²)   (no γ needed)</text>
+  <text x="1000" y="1162">D = Δ · λ0 / (4π · n_air)</text>
+  <text x="1000" y="1184" class="s">γ = slow drift of the fibre's axis phase. It only moves</text>
+  <text x="1000" y="1199" class="s">signal between PD3 and PD4; it adds no phase error.</text>
+  <text x="1000" y="1214" class="s">Track γ slowly for the sign of sin Δ. Align the NPBS planes</text>
+  <text x="1000" y="1229" class="s">with the fibre axes. NPBS retardance only adds to γ.</text>
+  <text x="1000" y="1244" class="s">Fallback: put this block inside head 7.</text>
+
+  <!-- ===================== LINE LEGEND ===================== -->
+  <line x1="20" y1="1270" x2="1380" y2="1270" stroke="#ccc"/>
+  <line x1="30" y1="1295" x2="80" y2="1295" class="beam"/>
+  <text x="88" y="1299" class="s">free-space laser light</text>
+  <line x1="240" y1="1295" x2="290" y2="1295" class="ref"/>
+  <text x="298" y="1299" class="s">reference beam (s)</text>
+  <path d="M440,1295 H490" stroke="#8a5a00" stroke-width="9"/>
+  <path d="M440,1295 H490" stroke="#f2a900" stroke-width="5"/>
+  <text x="498" y="1299" class="s">PM fibre</text>
+  <line x1="590" y1="1295" x2="640" y2="1295" class="sig"/>
+  <text x="648" y="1299" class="s">analogue signal</text>
+  <line x1="770" y1="1295" x2="820" y2="1295" class="dig"/>
+  <text x="828" y="1299" class="s">digital / sensor bus</text>
+  <rect x="980" y="1288" width="14" height="14" class="pd"/>
+  <text x="1002" y="1299" class="s">Si photodiode</text>
+  <text x="20" y="1325" class="s">Concept drawing, not to scale. Numbers match the legend table in docs/log/2026-12-10_fibre-interferometer-feasibility.md. All values are estimates to verify.</text>
+</svg>
